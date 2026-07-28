@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bio‑Power مكمل بروبيوتيك وبريبايوتيك للكلاب والقطط لدعم التوازن الهضمي." />
+  <title>Bio‑Power | دعم يومي لصحة الجهاز الهضمي</title>
+  <style>
+    :root{
+      --ink:#1d1830;
+      --muted:#6e6880;
+      --purple:#5b2a86;
+      --purple-2:#7b4bb1;
+      --lavender:#eee7f7;
+      --cream:#fffaf1;
+      --gold:#f1b64b;
+      --green:#2c8b6c;
+      --white:#ffffff;
+      --line:rgba(49,37,72,.12);
+      --shadow:0 22px 65px rgba(54,31,87,.16);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Tahoma, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 95% 5%, rgba(123,75,177,.14), transparent 28%),
+        radial-gradient(circle at 5% 35%, rgba(241,182,75,.13), transparent 24%),
+        #fff;
+      line-height:1.75;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+
+    .container{width:min(1160px,92%);margin-inline:auto}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 12px;border-radius:999px;
+      background:var(--lavender);color:var(--purple);
+      font-weight:700;font-size:.88rem;
+    }
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+    .section{padding:88px 0}
+    .section-head{max-width:760px;margin:0 auto 44px;text-align:center}
+    .section-head h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.25;margin:14px 0 10px}
+    .section-head p{color:var(--muted);font-size:1.07rem;margin:0}
+
+    .topbar{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font-size:.9rem}
+    .topbar strong{color:#ffd88a}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.84);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(49,37,72,.08);
+    }
+    nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.28rem;color:var(--purple)}
+    .logo-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,var(--purple),var(--purple-2));box-shadow:0 10px 25px rgba(91,42,134,.25)}
+    .logo-mark svg{width:23px;height:23px;fill:#fff}
+    .nav-links{display:flex;align-items:center;gap:24px;color:#4f4960;font-size:.96rem}
+    .nav-links a:hover{color:var(--purple)}
+    .nav-cta{padding:11px 18px;border-radius:14px;background:var(--purple);color:#fff;font-weight:800;box-shadow:0 10px 25px rgba(91,42,134,.22)}
+
+    .hero{padding:74px 0 55px;position:relative}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;gap:54px;align-items:center}
+    .hero h1{font-size:clamp(2.6rem,5.3vw,5rem);line-height:1.08;margin:20px 0 18px;letter-spacing:-.03em}
+    .hero h1 span{color:var(--purple);position:relative;white-space:nowrap}
+    .hero h1 span::after{content:"";position:absolute;right:0;bottom:-3px;width:100%;height:9px;background:rgba(241,182,75,.42);border-radius:100%;z-index:-1}
+    .hero-copy{font-size:1.15rem;color:var(--muted);max-width:650px;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+    .btn{border:0;cursor:pointer;border-radius:16px;padding:15px 23px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s transform,.2s box-shadow}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;box-shadow:0 14px 30px rgba(91,42,134,.27)}
+    .btn-secondary{background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .trust-row{display:flex;flex-wrap:wrap;gap:18px;color:#4f4960;font-size:.94rem}
+    .trust-item{display:flex;align-items:center;gap:8px}
+    .trust-item i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e9f6f0;color:var(--green);font-style:normal;font-weight:900}
+
+    .visual{position:relative;min-height:570px;display:grid;place-items:center}
+    .blob{position:absolute;inset:32px 10px 36px 10px;border-radius:42% 58% 61% 39% / 44% 37% 63% 56%;background:linear-gradient(145deg,#f4eefb,#e6d9f5);transform:rotate(-5deg)}
+    .dots{position:absolute;left:-12px;top:70px;width:120px;height:120px;opacity:.42;background-image:radial-gradient(var(--purple) 2px,transparent 2px);background-size:17px 17px}
+    .product-stage{position:relative;width:min(430px,92%);height:500px;display:grid;place-items:center}
+    .product-card{position:absolute;inset:72px 18px 28px 80px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow);border-radius:36px;backdrop-filter:blur(10px)}
+    .product-img{position:relative;z-index:2;width:355px;filter:drop-shadow(0 24px 24px rgba(36,25,52,.19));transform:rotate(-2deg)}
+    .face-badge{position:absolute;z-index:3;left:-14px;bottom:10px;width:150px;height:150px;border-radius:34px;overflow:hidden;border:7px solid #fff;box-shadow:0 18px 45px rgba(35,23,52,.23);background:#fff}
+    .face-badge img{width:100%;height:100%;object-fit:cover}
+    .face-note{position:absolute;z-index:4;left:-3px;bottom:169px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:0 12px 30px rgba(39,24,57,.12);font-size:.83rem;max-width:165px}
+    .face-note b{color:var(--purple);display:block}
+    .floating-chip{position:absolute;z-index:5;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px rgba(53,34,78,.14);padding:11px 14px;border-radius:16px;font-weight:800;font-size:.88rem}
+    .chip-one{right:-12px;top:80px}
+    .chip-two{right:8px;bottom:42px}
+
+    .mini-strip{padding:18px 0 5px}
+    .mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .mini{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 25px rgba(47,31,70,.05)}
+    .mini b{display:block;color:var(--purple);font-size:1.3rem}
+    .mini span{color:var(--muted);font-size:.9rem}
+
+    .benefits{background:linear-gradient(180deg,#fff 0%,#faf7fd 100%)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 14px 36px rgba(43,29,64,.07)}
+    .icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:var(--lavender);color:var(--purple);font-size:1.45rem;margin-bottom:18px}
+    .card h3{font-size:1.25rem;margin:0 0 8px}
+    .card p{margin:0;color:var(--muted)}
+
+    .story-grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:55px;align-items:center}
+    .story-visual{position:relative;background:linear-gradient(145deg,#f7f1fb,#efe3f8);border-radius:36px;min-height:520px;overflow:hidden;display:grid;place-items:center;padding:44px}
+    .story-visual img.product{width:360px;filter:drop-shadow(0 24px 30px rgba(43,25,67,.18))}
+    .pet-bubbles{position:absolute;inset:auto 24px 24px auto;display:flex;gap:10px}
+    .pet-bubble{width:64px;height:64px;border-radius:22px;background:#fff;display:grid;place-items:center;font-size:2rem;box-shadow:0 10px 28px rgba(43,25,67,.14)}
+    .story h2{font-size:clamp(2rem,4vw,3.3rem);line-height:1.25;margin:14px 0 18px}
+    .story p{color:var(--muted);font-size:1.05rem}
+    .checklist{display:grid;gap:12px;margin:24px 0}
+    .check{display:flex;gap:12px;align-items:flex-start}
+    .check i{flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#e8f6ef;color:var(--green);display:grid;place-items:center;font-style:normal;font-weight:900;margin-top:2px}
+    .note{background:var(--cream);border:1px solid rgba(241,182,75,.35);border-radius:18px;padding:16px 18px;color:#6c5429;font-size:.94rem}
+
+    .how{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+    .how::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(123,75,177,.20);left:-170px;top:-250px}
+    .how .section-head p{color:#c8c1d4}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative}
+    .step{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;backdrop-filter:blur(6px)}
+    .step-num{width:46px;height:46px;border-radius:16px;background:var(--gold);color:#2e2340;display:grid;place-items:center;font-size:1.2rem;font-weight:900;margin-bottom:18px}
+    .step p{color:#cfc8d9;margin-bottom:0}
+
+    .spokesperson{padding:80px 0}
+    .quote-box{display:grid;grid-template-columns:320px 1fr;gap:42px;align-items:center;background:linear-gradient(135deg,#f4edf9,#fffaf0);border:1px solid var(--line);border-radius:36px;padding:34px;box-shadow:var(--shadow)}
+    .quote-photo{border-radius:28px;overflow:hidden;min-height:330px;background:#fff}
+    .quote-photo img{width:100%;height:100%;object-fit:cover}
+    .quote-mark{font-size:4.5rem;line-height:1;color:var(--purple);opacity:.22}
+    .quote-text{font-size:1.45rem;line-height:1.75;margin:-20px 0 18px}
+    .quote-name{font-weight:900;color:var(--purple)}
+    .quote-role{color:var(--muted);font-size:.92rem}
+
+    .faq-grid{max-width:850px;margin:0 auto;display:grid;gap:13px}
+    details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 20px;box-shadow:0 8px 22px rgba(44,29,65,.04)}
+    summary{cursor:pointer;font-weight:900;list-style:none;display:flex;justify-content:space-between;gap:20px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--purple);font-size:1.35rem}
+    details[open] summary::after{content:"−"}
+    details p{color:var(--muted);margin:12px 0 2px}
+
+    .order{padding:90px 0;background:linear-gradient(180deg,#fff,#f7f1fb)}
+    .order-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;background:#fff;border:1px solid var(--line);border-radius:36px;padding:34px;box-shadow:var(--shadow)}
+    .order-summary{background:linear-gradient(145deg,var(--purple),#3f1b64);color:#fff;border-radius:28px;padding:30px;position:relative;overflow:hidden}
+    .order-summary::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.08);left:-80px;bottom:-90px}
+    .order-summary img{width:250px;margin:12px auto 0;filter:drop-shadow(0 22px 24px rgba(0,0,0,.18));position:relative;z-index:2}
+    .price-box{display:flex;align-items:end;justify-content:space-between;gap:20px;border-top:1px solid rgba(255,255,255,.18);padding-top:18px;margin-top:14px;position:relative;z-index:2}
+    .price-box small{color:#d8cee3;display:block}
+    .price{font-size:1.55rem;font-weight:900;color:#ffd88a}
+    .order-form h2{font-size:2rem;margin:0 0 8px}
+    .order-form>p{color:var(--muted);margin:0 0 22px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    label{font-weight:800;font-size:.92rem}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fcfbfd;color:var(--ink);outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--purple-2);box-shadow:0 0 0 4px rgba(123,75,177,.1)}
+    textarea{min-height:88px;resize:vertical}
+    .form-submit{width:100%;margin-top:15px}
+    .form-note{text-align:center;font-size:.82rem;color:var(--muted);margin-top:10px}
+    .field-hint{font-size:.78rem;color:var(--muted);margin-top:-2px}
+    select:disabled{cursor:not-allowed;opacity:.68;background:#f2eff5}
+    .location-status{display:none;grid-column:1/-1;border-radius:13px;padding:10px 13px;font-size:.84rem}
+    .location-status.show{display:block}
+    .location-status.loading{background:#f4eefb;color:#5b2a86;border:1px solid #ded0ef}
+    .location-status.error{background:#fff3e8;color:#8b4b15;border:1px solid #f0cfad}
+    .fallback-commune{display:none}
+    .fallback-commune.show{display:grid}
+    .success{display:none;background:#e9f7f0;color:#206b53;border:1px solid #bfe6d5;padding:13px 15px;border-radius:14px;margin-top:14px;font-weight:800}
+
+    footer{background:#140f21;color:#cbc3d5;padding:35px 0}
+    .footer-grid{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    footer p{margin:0;font-size:.9rem}
+    .legal{color:#92899f}
+
+    .mobile-cta{display:none}
+
+    @media(max-width:920px){
+      .nav-links{display:none}
+      .hero-grid,.story-grid,.order-wrap{grid-template-columns:1fr}
+      .hero{text-align:center;padding-top:45px}
+      .hero-copy{margin-inline:auto}.hero-actions,.trust-row{justify-content:center}
+      .visual{min-height:525px}
+      .cards,.steps{grid-template-columns:1fr 1fr}
+      .quote-box{grid-template-columns:230px 1fr}
+      .quote-photo{min-height:280px}
+      .mini-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:650px){
+      .section{padding:66px 0}
+      .topbar{font-size:.78rem}
+      nav{height:66px}.nav-cta{display:none}
+      .hero h1{font-size:2.7rem}
+      .hero-copy{font-size:1.02rem}
+      .hero-actions{flex-direction:column}.btn{width:100%}
+      .visual{min-height:465px}
+      .product-stage{height:430px}
+      .product-card{inset:64px 10px 20px 52px}
+      .product-img{width:285px}
+      .face-badge{width:120px;height:120px;left:-3px;bottom:4px}
+      .face-note{display:none}.floating-chip{font-size:.76rem}.chip-one{right:0;top:70px}.chip-two{right:0;bottom:35px}
+      .cards,.steps{grid-template-columns:1fr}
+      .story-visual{min-height:410px;padding:28px}.story-visual img.product{width:290px}
+      .quote-box{grid-template-columns:1fr;padding:20px}.quote-photo{min-height:250px}.quote-text{font-size:1.2rem}
+      .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+      .order-wrap{padding:16px;border-radius:24px}.order-summary,.order-form{border-radius:20px}
+      .footer-grid{flex-direction:column;text-align:center}
+      .mobile-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:100;background:linear-gradient(135deg,var(--purple),var(--purple-2));color:#fff;padding:14px 18px;border-radius:16px;text-align:center;font-weight:900;box-shadow:0 16px 35px rgba(91,42,134,.35)}
+      footer{padding-bottom:90px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">مكمل غذائي بيطري للكلاب والقطط — <strong>اسأل عن العرض المتاح اليوم</strong></div>
+
+  <header>
+    <nav class="container">
+      <a class="logo" href="#top" aria-label="Bio-Power">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3c2.2 0 4 1.8 4 4 0 1.1-.4 2.1-1.1 2.8C17.8 10.6 20 13 20 16c0 2.8-2.2 5-5 5-1.1 0-2.1-.4-3-1-0.9.6-1.9 1-3 1-2.8 0-5-2.2-5-5 0-3 2.2-5.4 5.1-6.2A4 4 0 0 1 8 7c0-2.2 1.8-4 4-4Z"/></svg>
+        </span>
+        Bio‑Power
+      </a>
+      <div class="nav-links">
+        <a href="#benefits">الفوائد</a>
+        <a href="#usage">طريقة الاستخدام</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </div>
+      <a class="nav-cta" href="#order">اطلب المنتج</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">عناية تبدأ من الداخل</span>
+          <h1>راحة هضمية أفضل… لحيوان أليف <span>أكثر نشاطًا</span></h1>
+          <p class="hero-copy">Bio‑Power هو مكمل بروبيوتيك وبريبايوتيك للكلاب والقطط، صُمم لدعم توازن البكتيريا النافعة في الجهاز الهضمي ضمن الروتين الغذائي اليومي.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#order">اطلب Bio‑Power الآن <span>←</span></a>
+            <a class="btn btn-secondary" href="#benefits">اكتشف الفوائد</a>
+          </div>
+          <div class="trust-row">
+            <span class="trust-item"><i>✓</i> مناسب للكلاب والقطط</span>
+            <span class="trust-item"><i>✓</i> عبوة 100 غرام</span>
+            <span class="trust-item"><i>✓</i> استخدام سهل مع الغذاء</span>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Bio-Power product visual">
+          <div class="blob"></div><div class="dots"></div>
+          <div class="product-stage">
+            <div class="product-card"></div>
+            <img class="product-img" src="assets/bio-power.webp" alt="عبوة Bio-Power بروبيوتيك للكلاب والقطط" />
+            <div class="face-badge"><img src="assets/brand-face.webp" alt="ممثل العلامة التجارية" /></div>
+            <div class="face-note"><b>اختيار عملي</b> لدعم الروتين الغذائي اليومي.</div>
+            <div class="floating-chip chip-one">🐾 للكلاب والقطط</div>
+            <div class="floating-chip chip-two">🌿 بروبيوتيك + بريبايوتيك</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mini-strip">
+      <div class="container mini-grid">
+        <div class="mini"><b>100 غ</b><span>حجم العبوة</span></div>
+        <div class="mini"><b>2 في 1</b><span>بروبيوتيك وبريبايوتيك</span></div>
+        <div class="mini"><b>يوميًا</b><span>ضمن روتين التغذية</span></div>
+        <div class="mini"><b>مرن</b><span>حسب إرشاد الطبيب البيطري</span></div>
+      </div>
+    </section>
+
+    <section class="section benefits" id="benefits">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">لماذا Bio‑Power؟</span>
+          <h2>دعم متوازن لصحة الجهاز الهضمي</h2>
+          <p>تركيبة صُممت لتندمج بسهولة مع النظام الغذائي، مع مراعاة احتياجات الكلاب والقطط المختلفة.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="icon">🦠</div><h3>دعم البكتيريا النافعة</h3><p>يساعد على الحفاظ على توازن الميكروبيوم المعوي ودعم الهضم الطبيعي.</p></article>
+          <article class="card"><div class="icon">🍽️</div><h3>روتين غذائي أكثر راحة</h3><p>خيار عملي خلال تغييرات الغذاء أو الفترات التي يحتاج فيها الحيوان إلى دعم إضافي.</p></article>
+          <article class="card"><div class="icon">🐕</div><h3>للكلاب والقطط</h3><p>منتج واحد مناسب للحيوانات المنزلية الأكثر شيوعًا، مع جرعة يحددها المختص.</p></article>
+          <article class="card"><div class="icon">🥄</div><h3>سهل التقديم</h3><p>يمكن مزجه مع الطعام وفق تعليمات العبوة وتوصية الطبيب البيطري.</p></article>
+          <article class="card"><div class="icon">🌱</div><h3>بروبيوتيك + بريبايوتيك</h3><p>مزيج يجمع الكائنات النافعة مع المكونات التي تدعم نشاطها.</p></article>
+          <article class="card"><div class="icon">💜</div><h3>عناية يومية مسؤولة</h3><p>جزء مكمل من التغذية والعناية، وليس بديلًا عن التشخيص أو العلاج البيطري.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story">
+      <div class="container story-grid">
+        <div class="story-visual">
+          <img class="product" src="assets/bio-power.webp" alt="Bio-Power 100 g" />
+          <div class="pet-bubbles"><span class="pet-bubble">🐶</span><span class="pet-bubble">🐱</span></div>
+        </div>
+        <div>
+          <span class="eyebrow">حل بسيط ضمن روتين العناية</span>
+          <h2>عندما يتغير الغذاء… يحتاج الجهاز الهضمي إلى دعم هادئ ومدروس</h2>
+          <p>التغييرات المفاجئة في الطعام، الانتقال، التوتر أو اختلاف الروتين قد تؤثر في راحة الحيوان الهضمية. Bio‑Power يمنحك خيارًا عمليًا لإضافة دعم غذائي تحت إشراف بيطري.</p>
+          <div class="checklist">
+            <div class="check"><i>✓</i><div><b>مناسب للروتين اليومي</b><br><span>يمكن إدخاله بسهولة ضمن الوجبة.</span></div></div>
+            <div class="check"><i>✓</i><div><b>تركيبة مزدوجة</b><br><span>بروبيوتيك وبريبايوتيك في منتج واحد.</span></div></div>
+            <div class="check"><i>✓</i><div><b>عبوة عملية</b><br><span>وزن 100 غرام للاستخدام المنزلي.</span></div></div>
+          </div>
+          <div class="note"><b>تنبيه مهم:</b> استشر الطبيب البيطري قبل الاستخدام، خصوصًا للحيوانات الصغيرة جدًا، الحوامل، أو التي تتناول أدوية أو تعاني من أعراض مستمرة.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="usage">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ثلاث خطوات واضحة</span>
+          <h2>كيف تضيف Bio‑Power إلى الروتين؟</h2>
+          <p>استخدم المنتج وفق الملصق وتوجيه الطبيب البيطري، لأن الجرعة تختلف حسب النوع والعمر والوزن والحالة.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h3>استشر المختص</h3><p>حدد مع الطبيب البيطري مدى ملاءمة المنتج والجرعة المناسبة لحيوانك الأليف.</p></div>
+          <div class="step"><div class="step-num">2</div><h3>اخلطه مع الوجبة</h3><p>أضف الكمية الموصى بها إلى الطعام أو قدمها بالطريقة الموضحة على العبوة.</p></div>
+          <div class="step"><div class="step-num">3</div><h3>راقب الاستجابة</h3><p>تابع الشهية والراحة العامة، وتوقف عن الاستخدام وراجع الطبيب عند ظهور أي عرض غير معتاد.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spokesperson">
+      <div class="container quote-box">
+        <div class="quote-photo"><img src="assets/brand-face.webp" alt="ممثل فريق Bio-Power" /></div>
+        <div>
+          <div class="quote-mark">“</div>
+          <p class="quote-text">العناية الحقيقية لا تبدأ فقط من شكل الحيوان أو نشاطه، بل من راحته اليومية. لهذا نقدّم Bio‑Power كخيار عملي يكمّل التغذية الجيدة والمتابعة البيطرية.</p>
+          <div class="quote-name">فريق Bio‑Power</div>
+          <div class="quote-role">رسالة العلامة التجارية — ليست توصية طبية شخصية</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">أسئلة متكررة</span><h2>كل ما تحتاج معرفته قبل الطلب</h2></div>
+        <div class="faq-grid">
+          <details><summary>هل Bio‑Power دواء؟</summary><p>لا. هو مكمل غذائي بيطري، ولا يُستخدم بدل التشخيص أو العلاج الذي يصفه الطبيب البيطري.</p></details>
+          <details><summary>هل يناسب الكلاب والقطط معًا؟</summary><p>العبوة مخصصة للكلاب والقطط، لكن الجرعة وطريقة الاستخدام يجب أن تتوافق مع تعليمات المنتج وتوجيه المختص.</p></details>
+          <details><summary>متى يمكن استخدامه؟</summary><p>قد يُستخدم ضمن الروتين الغذائي أو خلال فترات تغيّر الغذاء والدعم الهضمي، وفق تقييم الطبيب البيطري.</p></details>
+          <details><summary>كيف أعرف الجرعة الصحيحة؟</summary><p>تختلف الجرعة حسب الوزن والعمر والحالة؛ لذلك لا تعتمد على جرعة عامة، واتبع الملصق أو توصية الطبيب.</p></details>
+          <details><summary>ماذا أفعل إذا ظهرت أعراض غير طبيعية؟</summary><p>أوقف الاستخدام واطلب تقييمًا بيطريًا، خصوصًا عند القيء المتكرر، الخمول الشديد، فقدان الشهية أو استمرار الإسهال.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="container order-wrap">
+        <aside class="order-summary">
+          <span class="eyebrow">اطلب العبوة</span>
+          <h2>Bio‑Power 100 غرام</h2>
+          <p>مكمل بروبيوتيك وبريبايوتيك للكلاب والقطط.</p>
+          <img src="assets/bio-power.webp" alt="Bio-Power 100 g" />
+          <div class="price-box"><div><small>السعر</small><span class="price">عند الطلب</span></div><div><small>الكمية</small><strong id="summaryQty">1 عبوة</strong></div></div>
+        </aside>
+
+        <form class="order-form" id="orderForm">
+          <h2>أرسل طلبك الآن</h2>
+          <p>املأ البيانات التالية وسيتواصل معك فريق المبيعات لتأكيد السعر والتوصيل.</p>
+          <div class="form-grid">
+            <div class="field"><label for="name">الاسم الكامل</label><input id="name" name="name" required placeholder="مثال: أحمد محمد" /></div>
+            <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" inputmode="tel" required placeholder="05 / 06 / 07..." /></div>
+            <div class="field">
+              <label for="wilaya">الولاية</label>
+              <select id="wilaya" name="wilaya" required>
+                <option value="">اختر الولاية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="commune">البلدية</label>
+              <select id="commune" name="commune" required disabled>
+                <option value="">اختر الولاية أولًا</option>
+              </select>
+              <span class="field-hint">تظهر البلديات حسب الولاية المختارة.</span>
+            </div>
+            <div class="field fallback-commune full" id="fallbackCommuneField">
+              <label for="communeFallback">اسم البلدية</label>
+              <input id="communeFallback" name="commune_fallback" placeholder="اكتب اسم البلدية" />
+            </div>
+            <div class="location-status loading show" id="locationStatus">جارٍ تحميل قائمة الولايات والبلديات…</div>
+            <div class="field full">
+              <label for="address">العنوان بالتفصيل</label>
+              <input id="address" name="address" required placeholder="الحي، الشارع، رقم المنزل أو نقطة دالة" />
+            </div>
+            <div class="field"><label for="pet">الحيوان الأليف</label><select id="pet" name="pet" required><option value="">اختر</option><option>كلب</option><option>قطة</option><option>كلب وقطة</option></select></div>
+            <div class="field"><label for="qty">الكمية</label><select id="qty" name="qty"><option value="1">1 عبوة</option><option value="2">2 عبوتان</option><option value="3">3 عبوات</option><option value="4">4 عبوات</option></select></div>
+            <div class="field full"><label for="contact">طريقة التواصل المفضلة</label><select id="contact" name="contact"><option>مكالمة هاتفية</option><option>واتساب</option><option>رسالة نصية</option></select></div>
+            <div class="field full"><label for="notes">ملاحظات إضافية</label><textarea id="notes" name="notes" placeholder="عمر الحيوان، الوزن، أو أي سؤال تريد طرحه..."></textarea></div>
+          </div>
+          <button class="btn btn-primary form-submit" type="submit">تأكيد طلب التواصل</button>
+          <div class="form-note">بالضغط على الزر، أنت توافق على استخدام بياناتك للتواصل بخصوص هذا الطلب فقط.</div>
+          <div class="success" id="success">تم استلام بياناتك في النسخة التجريبية. اربط النموذج بواتساب أو نظام الطلبات الخاص بك عند النشر.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="logo" style="color:#fff"><span class="logo-mark">🐾</span>Bio‑Power</div>
+      <p class="legal">© 2026 — صفحة تسويقية تجريبية. المعلومات لا تغني عن استشارة الطبيب البيطري.</p>
+    </div>
+  </footer>
+
+  <a class="mobile-cta" href="#order">اطلب Bio‑Power الآن</a>
+
+  <script>
+    const qty = document.getElementById('qty');
+    const summaryQty = document.getElementById('summaryQty');
+    const wilayaSelect = document.getElementById('wilaya');
+    const communeSelect = document.getElementById('commune');
+    const locationStatus = document.getElementById('locationStatus');
+    const fallbackCommuneField = document.getElementById('fallbackCommuneField');
+    const fallbackCommuneInput = document.getElementById('communeFallback');
+
+    const locationSources = [
+      'https://cdn.jsdelivr.net/npm/geoalgeria@1.1.1/data/ecommerce/communes.json',
+      'https://cdn.jsdelivr.net/gh/ihahachi/Algeria-Cities@main/json/algeria_cities.json'
+    ];
+
+    const fallbackWilayas = [
+      [1,'أدرار','Adrar'],[2,'الشلف','Chlef'],[3,'الأغواط','Laghouat'],[4,'أم البواقي','Oum El Bouaghi'],
+      [5,'باتنة','Batna'],[6,'بجاية','Béjaïa'],[7,'بسكرة','Biskra'],[8,'بشار','Béchar'],
+      [9,'البليدة','Blida'],[10,'البويرة','Bouira'],[11,'تمنراست','Tamanrasset'],[12,'تبسة','Tébessa'],
+      [13,'تلمسان','Tlemcen'],[14,'تيارت','Tiaret'],[15,'تيزي وزو','Tizi Ouzou'],[16,'الجزائر','Alger'],
+      [17,'الجلفة','Djelfa'],[18,'جيجل','Jijel'],[19,'سطيف','Sétif'],[20,'سعيدة','Saïda'],
+      [21,'سكيكدة','Skikda'],[22,'سيدي بلعباس','Sidi Bel Abbès'],[23,'عنابة','Annaba'],[24,'قالمة','Guelma'],
+      [25,'قسنطينة','Constantine'],[26,'المدية','Médéa'],[27,'مستغانم','Mostaganem'],[28,'المسيلة','M\'Sila'],
+      [29,'معسكر','Mascara'],[30,'ورقلة','Ouargla'],[31,'وهران','Oran'],[32,'البيض','El Bayadh'],
+      [33,'إليزي','Illizi'],[34,'برج بوعريريج','Bordj Bou Arréridj'],[35,'بومرداس','Boumerdès'],[36,'الطارف','El Tarf'],
+      [37,'تندوف','Tindouf'],[38,'تيسمسيلت','Tissemsilt'],[39,'الوادي','El Oued'],[40,'خنشلة','Khenchela'],
+      [41,'سوق أهراس','Souk Ahras'],[42,'تيبازة','Tipaza'],[43,'ميلة','Mila'],[44,'عين الدفلى','Aïn Defla'],
+      [45,'النعامة','Naâma'],[46,'عين تموشنت','Aïn Témouchent'],[47,'غرداية','Ghardaïa'],[48,'غليزان','Relizane'],
+      [49,'تيميمون','Timimoun'],[50,'برج باجي مختار','Bordj Badji Mokhtar'],[51,'أولاد جلال','Ouled Djellal'],[52,'بني عباس','Béni Abbès'],
+      [53,'عين صالح','In Salah'],[54,'عين قزام','In Guezzam'],[55,'تقرت','Touggourt'],[56,'جانت','Djanet'],
+      [57,'المغير','El M\'Ghair'],[58,'المنيعة','El Meniaa'],[59,'آفلو','Aflou'],[60,'بريكة','Barika'],
+      [61,'القنطرة','El Kantara'],[62,'بئر العاتر','Bir El Ater'],[63,'العريشة','El Aricha'],[64,'قصر الشلالة','Ksar Chellala'],
+      [65,'عين وسارة','Aïn Oussara'],[66,'مسعد','Messaad'],[67,'قصر البخاري','Ksar El Boukhari'],[68,'بوسعادة','Bou Saâda'],
+      [69,'الأبيض سيدي الشيخ','El Abiodh Sidi Cheikh']
+    ];
+
+    let communes = [];
+
+    function formatCode(code) {
+      return String(code).padStart(2, '0');
+    }
+
+    function fillWilayas(items) {
+      const currentValue = wilayaSelect.value;
+      wilayaSelect.innerHTML = '<option value="">اختر الولاية</option>';
+      items
+        .sort((a, b) => Number(a.code) - Number(b.code))
+        .forEach(item => {
+          const option = document.createElement('option');
+          option.value = String(item.code);
+          option.textContent = `${formatCode(item.code)} — ${item.ar} (${item.fr})`;
+          wilayaSelect.appendChild(option);
+        });
+      if (currentValue) wilayaSelect.value = currentValue;
+    }
+
+    function normalizeRecord(record) {
+      return {
+        wilayaCode: Number(record.wilaya_code),
+        wilayaAr: record.wilaya_name || record.wilaya_name_ar || '',
+        wilayaFr: record.wilaya_name_fr || '',
+        communeAr: record.commune_name || record.commune_name_ar || '',
+        communeFr: record.commune_name_fr || '',
+        communeCode: String(record.code_commune || record.commune_code || record.id || '')
+      };
+    }
+
+    async function fetchWithTimeout(url, timeoutMs = 7000) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, {cache: 'force-cache', signal: controller.signal});
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    async function fetchLocations() {
+      let lastError;
+      for (const source of locationSources) {
+        try {
+          const response = await fetchWithTimeout(source);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          if (!Array.isArray(data) || data.length < 1000) throw new Error('Invalid location dataset');
+          return data;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError || new Error('Unable to load locations');
+    }
+
+    async function initLocations() {
+      fillWilayas(fallbackWilayas.map(([code, ar, fr]) => ({code, ar, fr})));
+      try {
+        const rawData = await fetchLocations();
+        communes = rawData.map(normalizeRecord).filter(item => item.wilayaCode && item.communeAr);
+
+        const uniqueWilayas = new Map();
+        communes.forEach(item => {
+          if (!uniqueWilayas.has(item.wilayaCode)) {
+            uniqueWilayas.set(item.wilayaCode, {
+              code: item.wilayaCode,
+              ar: item.wilayaAr || fallbackWilayas.find(w => w[0] === item.wilayaCode)?.[1] || '',
+              fr: item.wilayaFr || fallbackWilayas.find(w => w[0] === item.wilayaCode)?.[2] || ''
+            });
+          }
+        });
+        fallbackWilayas.forEach(([code, ar, fr]) => {
+          if (!uniqueWilayas.has(code)) uniqueWilayas.set(code, {code, ar, fr});
+        });
+        fillWilayas([...uniqueWilayas.values()]);
+        locationStatus.className = 'location-status';
+      } catch (error) {
+        console.error('Location data error:', error);
+        locationStatus.textContent = 'تعذر تحميل قائمة البلديات. اختر الولاية ثم اكتب اسم البلدية يدويًا.';
+        locationStatus.className = 'location-status error show';
+        fallbackCommuneField.classList.add('show');
+        fallbackCommuneInput.required = true;
+        communeSelect.required = false;
+        communeSelect.disabled = true;
+        communeSelect.innerHTML = '<option value="">القائمة غير متاحة</option>';
+      }
+    }
+
+    wilayaSelect.addEventListener('change', () => {
+      const code = Number(wilayaSelect.value);
+      communeSelect.innerHTML = '<option value="">اختر البلدية</option>';
+
+      if (!code) {
+        communeSelect.disabled = true;
+        communeSelect.innerHTML = '<option value="">اختر الولاية أولًا</option>';
+        return;
+      }
+
+      if (!communes.length) {
+        fallbackCommuneField.classList.add('show');
+        fallbackCommuneInput.required = true;
+        return;
+      }
+
+      const wilayaCommunes = communes
+        .filter(item => item.wilayaCode === code)
+        .sort((a, b) => a.communeAr.localeCompare(b.communeAr, 'ar'));
+
+      wilayaCommunes.forEach(item => {
+        const option = document.createElement('option');
+        option.value = item.communeCode || item.communeAr;
+        option.dataset.nameAr = item.communeAr;
+        option.dataset.nameFr = item.communeFr;
+        option.textContent = item.communeFr ? `${item.communeAr} (${item.communeFr})` : item.communeAr;
+        communeSelect.appendChild(option);
+      });
+
+      communeSelect.disabled = wilayaCommunes.length === 0;
+      if (!wilayaCommunes.length) {
+        communeSelect.innerHTML = '<option value="">لا توجد بلديات متاحة لهذه الولاية</option>';
+        fallbackCommuneField.classList.add('show');
+        fallbackCommuneInput.required = true;
+        communeSelect.required = false;
+      } else {
+        fallbackCommuneField.classList.remove('show');
+        fallbackCommuneInput.required = false;
+        communeSelect.required = true;
+      }
+    });
+
+    qty.addEventListener('change', () => {
+      const labels = {1:'1 عبوة',2:'2 عبوتان',3:'3 عبوات',4:'4 عبوات'};
+      summaryQty.textContent = labels[qty.value] || '1 عبوة';
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const selectedWilaya = wilayaSelect.options[wilayaSelect.selectedIndex];
+      const selectedCommune = communeSelect.options[communeSelect.selectedIndex];
+      console.log('Order form data', {
+        ...Object.fromEntries(new FormData(event.currentTarget).entries()),
+        wilaya_label: selectedWilaya?.textContent || '',
+        commune_label: selectedCommune?.dataset.nameAr || fallbackCommuneInput.value || ''
+      });
+      document.getElementById('success').style.display = 'block';
+      document.getElementById('success').scrollIntoView({behavior:'smooth', block:'center'});
+    });
+
+    initLocations();
+  </script>
+</body>
+</html>
